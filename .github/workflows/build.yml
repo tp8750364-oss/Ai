@@ -10,8 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Unzip project
-        run: unzip -o CodeMindAI-Android.zip
+      - name: Unzip newest project
+        run: |
+          best=$(for f in *.zip; do echo "$(unzip -p "$f" app/build.gradle | grep -oP 'versionCode \K[0-9]+') $f"; done | sort -n | tail -1 | cut -d' ' -f2-)
+          echo "Using: $best"
+          unzip -o "$best"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
